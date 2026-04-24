@@ -383,12 +383,14 @@ def main():
 
                     if wmState != estadoOld and (str(wmState) == "2" or (str(wmState) == "6" or str(wmState) == "11")):
                         print("Acción: Cambiar estado")
-                        #assigned 15, in progress 2, resolved 6
+                        #assigned 15, in progress 2, resolved 6, pending 11
                         print("Estado Walmart: "+str(wmState))
+                        solucion = jsonAranda.get("commentary")
                         nuevoStatus = 0
                         if str(wmState) == "2" or str(wmState) == "15":
                             nuevoStatus = 31803
                         elif str(wmState) == "6":
+                            solucion = wmClosenotes
                             nuevoStatus = 31809
                         elif str(wmState) == "11":
                             nuevoStatus = 31810
@@ -396,7 +398,7 @@ def main():
 
                         ticketDic = {
                             "categoryId": jsonAranda.get("categoryId"),
-                            "commentary": wmClosenotes if wmState == "6" else jsonAranda.get("commentary"),
+                            "commentary": solucion,
                             "customerId": jsonAranda.get("customerId"),
                             "description": jsonAranda.get("description"),
                             "itemType": jsonAranda.get("itemType"),
